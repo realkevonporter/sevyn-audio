@@ -73,6 +73,18 @@ Sister replacement repos live under
 [github.com/realkevonporter](https://github.com/realkevonporter) with the
 `sevyn-` prefix.
 
+## Round 2 (2026-12-27): HRTF data path, geometric occlusion, reverb authoring
+
+`src/authoring.rs` — HRTF grid with bilinear azimuth/elevation interpolation
+(per-band ILD, ITD, pinna notch; max ITD 656 us at 90 degrees) loadable from
+measured CSV; the bundled grid is synthetic spherical-head data and labelled
+as such in its provenance field, never passed off as measured. Geometric soft
+occlusion against AABB occluders (5-ray, per-band transmission: full wall
+occlusion amount 0.675, edge/partial 0.540, clear path exactly 1.0). Reverb
+authoring from room data: Sabine/Eyring RT60 per band (20x8x15 m hall, 1 kHz:
+Sabine 1.33 s), image-source early reflections, suggested wet gain, and a
+text authoring format for rooms/occluders. 13 tests.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). Adopted open libraries keep

@@ -23,6 +23,8 @@
 //! Interactive-music/RTPC/profiling maturity is the trailing axis
 //! (docs/SPEC.md); the parameter/event core here is the foundation for it.
 
+pub mod authoring;
+
 pub const DEFAULT_SAMPLE_RATE: u32 = 48_000;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
