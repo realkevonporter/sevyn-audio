@@ -11,7 +11,7 @@ Open spatial audio + authoring replacing FMOD/Wwise — $0 at any budget, determ
 > — Kevon Porter, 2026-12-26
 
 **Replaces:** FMOD ($18k/title Premium + logo terms), Wwise (per-title-per-platform to ~$76k+)
-**Status:** Planned — Steam Audio (Apache-2.0) runtime base, own authoring
+**Status:** Building — deterministic spatial mixer core implemented; Steam Audio/authoring still planned
 
 ## Better, measurably
 
@@ -24,6 +24,22 @@ $0 at any budget, no logo/audit terms, deterministic offline render for tests, a
 - **Runtime (M):** Steam Audio (Apache-2.0 — HRTF, occlusion, reverb, ambisonics) + SADIE II HRTF data (Apache-2.0; CC BY-SA/NC datasets avoided) + a miniaudio-class (MIT-0) device layer, wrapped in Sevyn's own Rust event/state/parameter system.
 - **Authoring (L):** event/state editor in Sevyn Code — text-first, agent-editable, version-controllable, unlike binary project files.
 - OpenAL Soft is LGPL: dynamic-link only if ever used; preference is not to.
+
+## Implemented increment (2026-12-26)
+
+Deterministic spatial mixer in `src/lib.rs`: inverse distance
+attenuation, HRTF-style spatialization (equal-power pan + Woodworth
+spherical-head ITD fractional delay + head-shadow lowpass), occlusion
+(gain + lowpass from an engine-supplied factor — same scene graph, no
+duplicate authored geometry), Schroeder reverb bus with per-voice sends,
+buses, RTPC-style parameters with curves + smoothing, and text-defined
+events (AI-authorable, diffable — `parse_events`).
+
+Proof property FMOD/Wwise don't give you: bit-deterministic offline
+render, hash-verified in tests, so audio regressions are CI failures.
+Honest limits: analytic spherical-head model, **not** a measured HRTF
+dataset and not Steam Audio; no device output layer yet, no authoring
+editor, no ambisonics. Authoring maturity remains the trailing axis.
 
 ## Proof criteria
 
